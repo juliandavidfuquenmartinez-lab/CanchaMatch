@@ -35,3 +35,15 @@ body { font-family: Arial, sans-serif; background: #f2f5f3; color: #222; }
 
 .filtro { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
 .filtro input, .filtro select { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+
+
+.filtro { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.filtro input, .filtro select { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+
+.partidos { display: grid; gap: 14px; }
+.partido { background: white; border-radius: 12px; padding: 16px; display: flex;
+           justify-content: space-between; align-items: center; flex-wrap: wrap;
+           gap: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+.marcador { font-size: 1.6rem; font-weight: bold; color: #14532d; }
+.resultado-form { display: flex; gap: 6px; align-items: center; }
+.resultado-form input { width: 60px; padding: 6px; border: 1px solid #ccc; border-radius: 6px; }
