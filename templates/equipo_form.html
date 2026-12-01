@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titulo %}Nuevo equipo | CanchaMatch{% endblock %}
+
+{% block contenido %}
+<h1>Registrar equipo</h1>
+<form class="formulario" method="post" enctype="multipart/form-data">
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+  <label for="nombre">Nombre</label>
+  <input id="nombre" name="nombre" required minlength="2" maxlength="80"
+         placeholder="Ej: Los Halcones FC" value="{{ nombre or '' }}">
+
+  <label for="categoria">Categoría</label>
+  <select id="categoria" name="categoria">
+    <option>Amateur</option>
+    <option>Juvenil</option>
+    <option>Veteranos</option>
+    <option>Femenino</option>
+  </select>
+
+  <label for="ciudad">Ciudad</label>
+  <input id="ciudad" name="ciudad" required value="{{ ciudad or 'Bogotá' }}">
+
+  <label for="escudo">Escudo (PNG, JPG o WEBP)</label>
+  <input id="escudo" name="escudo" type="file" accept="image/png,image/jpeg,image/webp">
+
+  <button class="boton" type="submit">Guardar equipo</button>
+</form>
+{% endblock %}
