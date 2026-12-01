@@ -25,6 +25,15 @@
         <button class="boton" type="submit">Guardar</button>
       </form>
     {% endif %}
+        <div class="acciones">
+      {% if p.goles_local is none %}
+      <a class="boton-sec" href="/partidos/{{ p.id }}/editar">Editar</a>
+      {% endif %}
+      <form method="post" action="/partidos/{{ p.id }}/desactivar"
+            onsubmit="return confirm('¿Desactivar este partido?')">
+        <button class="boton-peligro" type="submit">Desactivar</button>
+      </form>
+    </div>
   </article>
   {% else %}
   <p>Aún no hay partidos programados.</p>
