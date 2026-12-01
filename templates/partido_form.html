@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block titulo %}Nuevo partido | CanchaMatch{% endblock %}
+
+{% block contenido %}
+<h1>Programar partido</h1>
+<form class="formulario" method="post">
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+  <label for="local_id">Equipo local</label>
+  <select id="local_id" name="local_id" required>
+    {% for e in equipos %}<option value="{{ e.id }}">{{ e.nombre }}</option>{% endfor %}
+  </select>
+
+  <label for="visitante_id">Equipo visitante</label>
+  <select id="visitante_id" name="visitante_id" required>
+    {% for e in equipos %}<option value="{{ e.id }}">{{ e.nombre }}</option>{% endfor %}
+  </select>
+
+  <label for="fecha">Fecha</label>
+  <input id="fecha" name="fecha" type="date" required value="{{ fecha or '' }}">
+
+  <label for="ubicacion">Cancha o ubicación</label>
+  <input id="ubicacion" name="ubicacion" required minlength="3" maxlength="120"
+         placeholder="Ej: Cancha Parque Simón Bolívar" value="{{ ubicacion or '' }}">
+
+  <button class="boton" type="submit">Guardar partido</button>
+</form>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block titulo %}Partidos | CanchaMatch{% endblock %}
+
+{% block contenido %}
+<div class="encabezado">
+  <h1>Partidos</h1>
+  <a class="boton" href="/partidos/nuevo">+ Nuevo partido</a>
+</div>
+
+<div class="partidos">
+  {% for p in partidos %}
+  <article class="partido">
+    <div>
+      <h3>{{ p.local.nombre }} vs {{ p.visitante.nombre }}</h3>
+      <p class="detalle">{{ p.fecha }} · {{ p.ubicacion }}</p>
+    </div>
+
+    {% if p.goles_local is not none %}
+      <div class="marcador">{{ p.goles_local }} - {{ p.goles_visitante }}</div>
+    {% else %}
+      <form class="resultado-form" method="post" action="/partidos/{{ p.id }}/resultado">
+        <input type="number" name="goles_local" min="0" max="50" required>
+        <span>-</span>
+        <input type="number" name="goles_visitante" min="0" max="50" required>
+        <button class="boton" type="submit">Guardar</button>
+      </form>
+    {% endif %}
+  </article>
+  {% else %}
+  <p>Aún no hay partidos programados.</p>
+  {% endfor %}
+</div>
+{% endblock %}
