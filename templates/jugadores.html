@@ -29,6 +29,13 @@
     <h3>{{ j.nombre }}</h3>
     <p>{{ j.posicion }} · {{ j.edad }} años</p>
     <p class="detalle">{{ j.equipo.nombre }}</p>
+        <div class="acciones">
+      <a class="boton-sec" href="/jugadores/{{ j.id }}/editar">Editar</a>
+      <form method="post" action="/jugadores/{{ j.id }}/desactivar"
+            onsubmit="return confirm('¿Desactivar este jugador?')">
+        <button class="boton-peligro" type="submit">Desactivar</button>
+      </form>
+    </div>
   </article>
   {% else %}
   <p>No hay jugadores para mostrar.</p>

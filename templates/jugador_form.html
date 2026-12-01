@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% block titulo %}Nuevo jugador | CanchaMatch{% endblock %}
+{% block titulo %}{% if jugador %}Editar jugador{% else %}Nuevo jugador{% endif %} | CanchaMatch{% endblock %}
 
 {% block contenido %}
-<h1>Registrar jugador</h1>
+<h1>{% if jugador %}Editar jugador{% else %}Registrar jugador{% endif %}</h1>
 <form class="formulario" method="post" enctype="multipart/form-data">
   {% if error %}<div class="error">{{ error }}</div>{% endif %}
 
@@ -16,17 +16,21 @@
 
   <label for="posicion">Posición</label>
   <select id="posicion" name="posicion">
-    {% for p in posiciones %}<option>{{ p }}</option>{% endfor %}
+    {% for p in posiciones %}
+    <option {% if p == posicion %}selected{% endif %}>{{ p }}</option>
+    {% endfor %}
   </select>
 
   <label for="equipo_id">Equipo</label>
   <select id="equipo_id" name="equipo_id" required>
-    {% for e in equipos %}<option value="{{ e.id }}">{{ e.nombre }}</option>{% endfor %}
+    {% for e in equipos %}
+    <option value="{{ e.id }}" {% if e.id == equipo_id %}selected{% endif %}>{{ e.nombre }}</option>
+    {% endfor %}
   </select>
 
-  <label for="foto">Foto (PNG, JPG o WEBP)</label>
+  <label for="foto">Foto (PNG, JPG o WEBP){% if jugador %} · opcional, déjala vacía para conservar la actual{% endif %}</label>
   <input id="foto" name="foto" type="file" accept="image/png,image/jpeg,image/webp">
 
-  <button class="boton" type="submit">Guardar jugador</button>
+  <button class="boton" type="submit">{% if jugador %}Guardar cambios{% else %}Guardar jugador{% endif %}</button>
 </form>
 {% endblock %}
