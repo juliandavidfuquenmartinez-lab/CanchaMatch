@@ -9,7 +9,7 @@ import tablas  # noqa: F401  (registra las tablas antes de crearlas)
 from config import CARPETA_UPLOADS
 from database import Base, engine
 from exceptions import registrar_excepciones
-from routers import paginas
+from routers import equipos
 
 # 1. Preparar carpeta de imágenes y base de datos
 os.makedirs(CARPETA_UPLOADS, exist_ok=True)
@@ -23,7 +23,7 @@ registrar_excepciones(app)
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 # 4. Rutas
-app.include_router(paginas.router)
+app.include_router(equipos.router)
 
 
 @app.get("/", include_in_schema=False)

@@ -1,14 +1,13 @@
 from fastapi import APIRouter, Depends, File, Form, Request, UploadFile
 from fastapi.responses import RedirectResponse
-from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 
 from database import get_db
+from plantillas import plantillas
 from servicios import archivos
 from tablas import Equipo
 
 router = APIRouter()
-plantillas = Jinja2Templates(directory="templates")
 
 
 def validar_equipo(db: Session, nombre: str, escudo: UploadFile | None) -> str | None:
