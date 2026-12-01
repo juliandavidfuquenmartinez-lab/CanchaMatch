@@ -1,12 +1,19 @@
+"""CanchaMatch - punto de entrada de la aplicación."""
+import os
+
 from fastapi import FastAPI
-from routers import equipos, jugadores, partidos
+
+import tablas  # noqa: F401  (registra las tablas antes de crearlas)
+from config import CARPETA_UPLOADS
+from database import Base, engine
 from exceptions import registrar_excepciones
 
-app = FastAPI(title="CanchaMatch MVP")
+os.makedirs(CARPETA_UPLOADS, exist_ok=True)
+Base.metadata.create_all(bind=engine)
+
+app = FastAPI(title="CanchaMatch")
 registrar_excepciones(app)
-app.include_router(equipos.router)
-app.include_router(jugadores.router)
-app.include_router(partidos.router)
+
 
 @app.get("/")
 def inicio():
