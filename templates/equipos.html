@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block titulo %}Equipos | CanchaMatch{% endblock %}
+
+{% block contenido %}
+<div class="encabezado">
+  <h1>Equipos</h1>
+  <a class="boton" href="/equipos/nuevo">+ Nuevo equipo</a>
+</div>
+
+{% if q %}<p>Resultados para: <strong>{{ q }}</strong></p>{% endif %}
+
+<div class="tarjetas">
+  {% for e in equipos %}
+  <article class="tarjeta">
+    {% if e.escudo %}
+      <img src="/static/{{ e.escudo }}" alt="Escudo de {{ e.nombre }}">
+    {% else %}
+      <div class="sin-imagen">⚽</div>
+    {% endif %}
+    <h3>{{ e.nombre }}</h3>
+    <p>{{ e.categoria }} · {{ e.ciudad }}</p>
+    <p class="detalle">{{ e.jugadores|length }} jugadores</p>
+  </article>
+  {% else %}
+  <p>Aún no hay equipos registrados.</p>
+  {% endfor %}
+</div>
+{% endblock %}
