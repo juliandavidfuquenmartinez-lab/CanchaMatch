@@ -1,0 +1,4 @@
+id,nombre,categoria,ciudad,activo
+1,Los Tigres FC,Libre,Bogota,false
+2,Millonarios,Amateur,Bogota,true
+3,Santa fe,Amateur,Bogota,true

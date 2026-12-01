@@ -1,0 +1,2 @@
+id,equipo_local_id,equipo_visitante_id,fecha,ubicacion,goles_local,goles_visitante,activo
+1,2,3,10/02/2026,string,2,1,true
