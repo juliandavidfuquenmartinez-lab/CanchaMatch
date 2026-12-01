@@ -32,3 +32,6 @@ body { font-family: Arial, sans-serif; background: #f2f5f3; color: #222; }
               border: 1px solid #ccc; border-radius: 6px; }
 .formulario .boton { margin-top: 18px; }
 .error { background: #fee2e2; color: #991b1b; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
+
+.filtro { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.filtro input, .filtro select { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
