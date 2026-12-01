@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titulo %}Jugadores | CanchaMatch{% endblock %}
+
+{% block contenido %}
+<div class="encabezado">
+  <h1>Jugadores</h1>
+  <a class="boton" href="/jugadores/nuevo">+ Nuevo jugador</a>
+</div>
+
+<form class="filtro" method="get">
+  <input type="search" name="q" placeholder="Buscar jugador..." value="{{ q }}">
+  <select name="equipo_id">
+    <option value="">Todos los equipos</option>
+    {% for e in equipos %}
+    <option value="{{ e.id }}" {% if e.id|string == equipo_id %}selected{% endif %}>{{ e.nombre }}</option>
+    {% endfor %}
+  </select>
+  <button class="boton" type="submit">Filtrar</button>
+</form>
+
+<div class="tarjetas">
+  {% for j in jugadores %}
+  <article class="tarjeta">
+    {% if j.foto %}
+      <img src="/static/{{ j.foto }}" alt="Foto de {{ j.nombre }}">
+    {% else %}
+      <div class="sin-imagen">👤</div>
+    {% endif %}
+    <h3>{{ j.nombre }}</h3>
+    <p>{{ j.posicion }} · {{ j.edad }} años</p>
+    <p class="detalle">{{ j.equipo.nombre }}</p>
+  </article>
+  {% else %}
+  <p>No hay jugadores para mostrar.</p>
+  {% endfor %}
+</div>
+{% endblock %}
