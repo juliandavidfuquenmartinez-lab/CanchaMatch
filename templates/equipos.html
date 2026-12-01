@@ -8,6 +8,7 @@
 </div>
 
 {% if q %}<p>Resultados para: <strong>{{ q }}</strong></p>{% endif %}
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
 
 <div class="tarjetas">
   {% for e in equipos %}
@@ -20,6 +21,13 @@
     <h3>{{ e.nombre }}</h3>
     <p>{{ e.categoria }} · {{ e.ciudad }}</p>
     <p class="detalle">{{ e.jugadores|length }} jugadores</p>
+        <div class="acciones">
+      <a class="boton-sec" href="/equipos/{{ e.id }}/editar">Editar</a>
+      <form method="post" action="/equipos/{{ e.id }}/desactivar"
+            onsubmit="return confirm('¿Desactivar este equipo y sus jugadores?')">
+        <button class="boton-peligro" type="submit">Desactivar</button>
+      </form>
+    </div>
   </article>
   {% else %}
   <p>Aún no hay equipos registrados.</p>

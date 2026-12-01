@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% block titulo %}Nuevo equipo | CanchaMatch{% endblock %}
+{% block titulo %}{% if equipo %}Editar equipo{% else %}Nuevo equipo{% endif %} | CanchaMatch{% endblock %}
 
 {% block contenido %}
-<h1>Registrar equipo</h1>
+<h1>{% if equipo %}Editar equipo{% else %}Registrar equipo{% endif %}</h1>
 <form class="formulario" method="post" enctype="multipart/form-data">
   {% if error %}<div class="error">{{ error }}</div>{% endif %}
 
@@ -12,18 +12,17 @@
 
   <label for="categoria">Categoría</label>
   <select id="categoria" name="categoria">
-    <option>Amateur</option>
-    <option>Juvenil</option>
-    <option>Veteranos</option>
-    <option>Femenino</option>
+    {% for c in categorias %}
+    <option {% if c == categoria %}selected{% endif %}>{{ c }}</option>
+    {% endfor %}
   </select>
 
   <label for="ciudad">Ciudad</label>
   <input id="ciudad" name="ciudad" required value="{{ ciudad or 'Bogotá' }}">
 
-  <label for="escudo">Escudo (PNG, JPG o WEBP)</label>
+  <label for="escudo">Escudo (PNG, JPG o WEBP){% if equipo %} · opcional, déjalo vacío para conservar el actual{% endif %}</label>
   <input id="escudo" name="escudo" type="file" accept="image/png,image/jpeg,image/webp">
 
-  <button class="boton" type="submit">Guardar equipo</button>
+  <button class="boton" type="submit">{% if equipo %}Guardar cambios{% else %}Guardar equipo{% endif %}</button>
 </form>
 {% endblock %}
