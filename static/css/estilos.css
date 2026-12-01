@@ -47,3 +47,11 @@ body { font-family: Arial, sans-serif; background: #f2f5f3; color: #222; }
 .marcador { font-size: 1.6rem; font-weight: bold; color: #14532d; }
 .resultado-form { display: flex; gap: 6px; align-items: center; }
 .resultado-form input { width: 60px; padding: 6px; border: 1px solid #ccc; border-radius: 6px; }
+
+
+.acciones { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+.acciones form { margin: 0; }
+.boton-sec { background: #e5e7eb; color: #222; padding: 6px 12px; border-radius: 6px;
+             text-decoration: none; font-size: .9rem; font-weight: bold; }
+.boton-peligro { background: #fee2e2; color: #991b1b; border: none; padding: 6px 12px;
+                 border-radius: 6px; cursor: pointer; font-size: .9rem; font-weight: bold; }
