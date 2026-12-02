@@ -20,7 +20,7 @@
     {% endif %}
     <h3>{{ e.nombre }}</h3>
     <p>{{ e.categoria }} · {{ e.ciudad }}</p>
-    <p class="detalle">{{ e.jugadores|length }} jugadores</p>
+    <p class="detalle">{{ e.total_jugadores }} jugadores</p>
         <div class="acciones">
       <a class="boton-sec" href="/equipos/{{ e.id }}/editar">Editar</a>
       <form method="post" action="/equipos/{{ e.id }}/desactivar"

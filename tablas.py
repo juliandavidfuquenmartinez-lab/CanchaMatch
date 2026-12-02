@@ -13,6 +13,9 @@ class Equipo(Base):
     escudo = Column(String(200))  # ruta de la imagen
     activo = Column(Boolean, default=True)
     jugadores = relationship("Jugador", back_populates="equipo")
+    @property
+    def total_jugadores(self):
+        return sum(1 for j in self.jugadores if j.activo)
 
 
 class Jugador(Base):
