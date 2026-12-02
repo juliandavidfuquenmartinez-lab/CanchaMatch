@@ -38,6 +38,7 @@ Plataforma web para organizar equipos, jugadores y partidos de fútbol amateur.
 - **Validaciones** en el navegador (atributos HTML) y en el servidor (reglas de negocio).
 - **Borrado lógico:** los registros se desactivan, no se eliminan, para conservar las relaciones.
 - **Datos de ejemplo** coherentes que se cargan solos cuando la base está vacía.
+- **Negociación de contenido:** las listas y el dashboard responden HTML o JSON según el cliente (encabezado `Accept` o `?formato=json`).
 - Documentación automática de FastAPI en `/docs`.
 
 ---
@@ -161,7 +162,7 @@ erDiagram
 
 ## 5. Endpoints
 
-La aplicación responde en HTML. La documentación interactiva está en `/docs`.
+Los GET de listas y del dashboard responden HTML a los navegadores y JSON a clientes que envían `Accept: application/json` (o `?formato=json`). La documentación interactiva está en `/docs`.
 
 | Método | Ruta | Descripción |
 |---|---|---|
@@ -282,7 +283,7 @@ Cada `git push` a `main` redespliega automáticamente.
 
 El desarrollo de software siempre admite mejoras. Las siguientes quedan como siguientes iteraciones:
 
-- API JSON con negociación de contenido (HTML o JSON según el cliente).
+- Endpoints JSON también para crear, editar y desactivar (hoy solo las consultas responden JSON).
 - Buscador general que consulte equipos, jugadores y partidos a la vez.
 - Autenticación de usuarios y roles (organizador y público).
 - Calendario de partidos y notificaciones.
