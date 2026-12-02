@@ -1,7 +1,10 @@
 import os
 
-# En la PC usa SQLite; en el despliegue se cambia con una variable de entorno
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./canchamatch.db")
 
-CARPETA_UPLOADS = "static/uploads"
+# Render entrega "postgres://..." y SQLAlchemy necesita "postgresql://..."
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+
 TIPOS_IMAGEN = ("image/png", "image/jpeg", "image/webp")
+TAMANO_MAX_IMAGEN = 2 * 1024 * 1024  # 2 MB

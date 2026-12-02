@@ -1,21 +1,23 @@
-import os
-import shutil
-import uuid
-
 from fastapi import UploadFile
+from sqlalchemy.orm import Session
 
-from config import CARPETA_UPLOADS, TIPOS_IMAGEN
+from config import TAMANO_MAX_IMAGEN, TIPOS_IMAGEN
+from tablas import Imagen
 
 
 def es_imagen_valida(archivo: UploadFile) -> bool:
-    return archivo.content_type in TIPOS_IMAGEN
+    """Valida el tipo y que no pese más de 2 MB."""
+    if archivo.content_type not in TIPOS_IMAGEN:
+        return False
+    archivo.file.seek(0, 2)          # ir al final para medir el tamaño
+    tamano = archivo.file.tell()
+    archivo.file.seek(0)             # volver al inicio
+    return tamano <= TAMANO_MAX_IMAGEN
 
 
-def guardar_imagen(archivo: UploadFile) -> str:
-    """Guarda la imagen con un nombre único y devuelve su ruta relativa."""
-    os.makedirs(CARPETA_UPLOADS, exist_ok=True)
-    extension = os.path.splitext(archivo.filename)[1]
-    nombre = f"{uuid.uuid4().hex}{extension}"
-    with open(os.path.join(CARPETA_UPLOADS, nombre), "wb") as destino:
-        shutil.copyfileobj(archivo.file, destino)
-    return f"uploads/{nombre}"
+def guardar_imagen(archivo: UploadFile, db: Session) -> str:
+    """Guarda la imagen en la base de datos y devuelve la ruta para mostrarla."""
+    imagen = Imagen(contenido=archivo.file.read(), tipo=archivo.content_type)
+    db.add(imagen)
+    db.flush()  # asigna el id sin cerrar la transacción
+    return f"/imagenes/{imagen.id}"

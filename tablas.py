@@ -1,4 +1,4 @@
-from sqlalchemy import Boolean, Column, ForeignKey, Integer, String
+from sqlalchemy import Boolean, Column, ForeignKey, Integer, LargeBinary, String
 from sqlalchemy.orm import relationship
 
 from database import Base
@@ -39,3 +39,9 @@ class Partido(Base):
     activo = Column(Boolean, default=True)
     local = relationship("Equipo", foreign_keys=[local_id])
     visitante = relationship("Equipo", foreign_keys=[visitante_id])
+
+class Imagen(Base):
+    __tablename__ = "imagenes"
+    id = Column(Integer, primary_key=True)
+    contenido = Column(LargeBinary, nullable=False)
+    tipo = Column(String(30), nullable=False)
