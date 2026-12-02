@@ -74,7 +74,7 @@ def crear_equipo(
 
     ruta = None
     if escudo and escudo.filename:
-        ruta = archivos.guardar_imagen(escudo)
+        ruta = archivos.guardar_imagen(escudo, db)
 
     db.add(Equipo(nombre=nombre, categoria=categoria, ciudad=ciudad, escudo=ruta))
     db.commit()
@@ -119,7 +119,7 @@ def editar_equipo(
     equipo.categoria = categoria
     equipo.ciudad = ciudad
     if escudo and escudo.filename:  # solo cambia el escudo si subieron uno nuevo
-        equipo.escudo = archivos.guardar_imagen(escudo)
+        equipo.escudo = archivos.guardar_imagen(escudo, db)
     db.commit()
     return RedirectResponse("/equipos", status_code=303)
 

@@ -22,7 +22,7 @@
   {% for j in jugadores %}
   <article class="tarjeta">
     {% if j.foto %}
-      <img src="/static/{{ j.foto }}" alt="Foto de {{ j.nombre }}">
+      <img src="{{ j.foto }}" alt="Foto de {{ j.nombre }}">
     {% else %}
       <div class="sin-imagen">👤</div>
     {% endif %}

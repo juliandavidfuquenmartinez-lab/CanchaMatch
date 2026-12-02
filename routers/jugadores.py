@@ -86,7 +86,7 @@ def crear_jugador(
 
     ruta = None
     if foto and foto.filename:
-        ruta = archivos.guardar_imagen(foto)
+        ruta = archivos.guardar_imagen(foto, db)
 
     db.add(Jugador(nombre=nombre, edad=edad, posicion=posicion, equipo_id=equipo_id, foto=ruta))
     db.commit()
@@ -141,7 +141,7 @@ def editar_jugador(
     jugador.posicion = posicion
     jugador.equipo_id = equipo_id
     if foto and foto.filename:
-        jugador.foto = archivos.guardar_imagen(foto)
+        jugador.foto = archivos.guardar_imagen(foto, db)
     db.commit()
     return RedirectResponse("/jugadores", status_code=303)
 

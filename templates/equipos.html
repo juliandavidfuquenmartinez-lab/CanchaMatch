@@ -14,7 +14,7 @@
   {% for e in equipos %}
   <article class="tarjeta">
     {% if e.escudo %}
-      <img src="/static/{{ e.escudo }}" alt="Escudo de {{ e.nombre }}">
+      <img src="{{ e.escudo }}" alt="Escudo de {{ e.nombre }}">
     {% else %}
       <div class="sin-imagen">⚽</div>
     {% endif %}
