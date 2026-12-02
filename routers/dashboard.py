@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from database import get_db
 from plantillas import plantillas
 from servicios import estadisticas
+from servicios.negociacion import quiere_json
 from tablas import Equipo, Jugador, Partido
 
 router = APIRouter()
@@ -20,6 +21,14 @@ def dashboard(request: Request, db: Session = Depends(get_db)):
         "partidos": db.query(Partido).filter(Partido.activo == True, Partido.goles_local.isnot(None)).count(),
         "goles": sum(fila["gf"] for fila in tabla),
     }
+
+    # Si el cliente pide JSON, se responde antes de armar la página
+    if quiere_json(request):
+        return {
+            "resumen": resumen,
+            "tabla_posiciones": tabla,
+            "jugadores_por_posicion": posiciones,
+        }
 
     return plantillas.TemplateResponse(
         request,

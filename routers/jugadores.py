@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
-
+from servicios.negociacion import jugador_a_dict, quiere_json
 from database import get_db
 from plantillas import plantillas
 from servicios import archivos
@@ -49,10 +49,14 @@ def listar_jugadores(request: Request, q: str = "", equipo_id: str = "", db: Ses
         consulta = consulta.filter(Jugador.nombre.ilike(f"%{q}%"))
     if equipo_id.isdigit():
         consulta = consulta.filter(Jugador.equipo_id == int(equipo_id))
+    jugadores = consulta.all()
+
+    if quiere_json(request):
+        return [jugador_a_dict(j) for j in jugadores]
     return plantillas.TemplateResponse(
         request,
         "jugadores.html",
-        {"jugadores": consulta.all(), "equipos": equipos_activos(db), "q": q, "equipo_id": equipo_id},
+        {"jugadores": jugadores, "equipos": equipos_activos(db), "q": q, "equipo_id": equipo_id},
     )
 
 

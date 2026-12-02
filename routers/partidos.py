@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from database import get_db
 from plantillas import plantillas
 from tablas import Equipo, Partido
-
+from servicios.negociacion import partido_a_dict, quiere_json
 router = APIRouter()
 
 
@@ -51,6 +51,9 @@ def validar_partido(db: Session, local_id: int, visitante_id: int, fecha: str, u
 @router.get("/partidos")
 def listar_partidos(request: Request, db: Session = Depends(get_db)):
     partidos = db.query(Partido).filter(Partido.activo == True).order_by(Partido.fecha.desc()).all()
+
+    if quiere_json(request):
+        return [partido_a_dict(p) for p in partidos]
     return plantillas.TemplateResponse(request, "partidos.html", {"partidos": partidos})
 
 

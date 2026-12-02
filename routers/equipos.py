@@ -9,6 +9,7 @@ from database import get_db
 from plantillas import plantillas
 from servicios import archivos
 from tablas import Equipo, Partido
+from servicios.negociacion import equipo_a_dict, quiere_json
 
 router = APIRouter()
 CATEGORIAS = ["Amateur", "Juvenil", "Veteranos", "Femenino"]
@@ -42,8 +43,12 @@ def listar_equipos(request: Request, q: str = "", error: str = "", db: Session =
     consulta = db.query(Equipo).filter(Equipo.activo == True)
     if q:
         consulta = consulta.filter(Equipo.nombre.ilike(f"%{q}%"))
+    equipos = consulta.all()
+
+    if quiere_json(request):
+        return [equipo_a_dict(e) for e in equipos]
     return plantillas.TemplateResponse(
-        request, "equipos.html", {"equipos": consulta.all(), "q": q, "error": error}
+        request, "equipos.html", {"equipos": equipos, "q": q, "error": error}
     )
 
 
