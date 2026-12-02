@@ -1,4 +1,4 @@
-"""Carga datos de ejemplo. Ejecutar una sola vez: python semilla.py"""
+"""Carga datos de ejemplo. Se ejecuta sola al iniciar la app si la base está vacía."""
 import random
 from datetime import date, timedelta
 
@@ -59,6 +59,7 @@ def main():
 
     if db.query(Equipo).count() > 0:
         print("La base de datos ya tiene datos; no se carga nada.")
+        db.close()
         return
 
     equipos = [Equipo(nombre=n, categoria=c, ciudad=ci) for n, c, ci in EQUIPOS]
