@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block titulo %}Dashboard | CanchaMatch{% endblock %}
+
+{% block contenido %}
+<h1>Dashboard</h1>
+
+<div class="kpis">
+  <div class="kpi"><span>{{ resumen.equipos }}</span>Equipos</div>
+  <div class="kpi"><span>{{ resumen.jugadores }}</span>Jugadores</div>
+  <div class="kpi"><span>{{ resumen.partidos }}</span>Partidos jugados</div>
+  <div class="kpi"><span>{{ resumen.goles }}</span>Goles</div>
+</div>
+
+<h2>Tabla de posiciones</h2>
+<div class="tabla-contenedor">
+  <table class="tabla">
+    <thead>
+      <tr><th>#</th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>DG</th><th>Pts</th></tr>
+    </thead>
+    <tbody>
+      {% for f in tabla %}
+      <tr>
+        <td>{{ loop.index }}</td><td class="nombre">{{ f.equipo }}</td>
+        <td>{{ f.pj }}</td><td>{{ f.g }}</td><td>{{ f.e }}</td><td>{{ f.p }}</td>
+        <td>{{ f.gf }}</td><td>{{ f.gc }}</td><td>{{ f.dg }}</td><td><strong>{{ f.pts }}</strong></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="graficas">
+  <div class="grafica">
+    <h3>Goles a favor por equipo</h3>
+    <canvas id="grafGoles"></canvas>
+  </div>
+  <div class="grafica">
+    <h3>Jugadores por posición</h3>
+    <canvas id="grafPosiciones"></canvas>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+  new Chart(document.getElementById("grafGoles"), {
+    type: "bar",
+    data: {
+      labels: {{ equipos_nombres|tojson }},
+      datasets: [{ label: "Goles a favor", data: {{ equipos_goles|tojson }}, backgroundColor: "#14532d" }]
+    },
+    options: { plugins: { legend: { display: false } } }
+  });
+
+  new Chart(document.getElementById("grafPosiciones"), {
+    type: "doughnut",
+    data: {
+      labels: {{ posiciones_nombres|tojson }},
+      datasets: [{ data: {{ posiciones_totales|tojson }},
+                   backgroundColor: ["#14532d", "#facc15", "#2563eb", "#dc2626"] }]
+    }
+  });
+</script>
+{% endblock %}

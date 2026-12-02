@@ -55,3 +55,20 @@ body { font-family: Arial, sans-serif; background: #f2f5f3; color: #222; }
              text-decoration: none; font-size: .9rem; font-weight: bold; }
 .boton-peligro { background: #fee2e2; color: #991b1b; border: none; padding: 6px 12px;
                  border-radius: 6px; cursor: pointer; font-size: .9rem; font-weight: bold; }
+
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 20px 0; }
+.kpi { background: white; border-radius: 12px; padding: 16px; text-align: center;
+       box-shadow: 0 2px 8px rgba(0,0,0,.1); color: #666; }
+.kpi span { display: block; font-size: 2rem; font-weight: bold; color: #14532d; }
+
+h2 { margin: 24px 0 12px; }
+.tabla-contenedor { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; background: white; border-radius: 12px;
+         overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+.tabla th { background: #14532d; color: white; padding: 10px; }
+.tabla td { padding: 10px; text-align: center; border-bottom: 1px solid #eee; }
+.tabla td.nombre { text-align: left; }
+
+.graficas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 24px; }
+.grafica { background: white; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
