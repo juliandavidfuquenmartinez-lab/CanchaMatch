@@ -4,7 +4,7 @@ Plataforma web para organizar equipos, jugadores y partidos de fútbol amateur.
 
 | | |
 |---|---|
-| **Estudiante** | Julian David Fuquen Martoinez · Código 670001523 |
+| **Estudiante** | Julian David Fuquen Martinez · Código 670001523 |
 | **Curso** | Desarrollo de Software · Proyecto Integrador 2026-1 |
 | **Tema** | Gestión de torneos de fútbol amateur |
 | **Objetivo** | Permitir registrar equipos y jugadores, programar partidos, guardar resultados y consultar estadísticas como la tabla de posiciones. |
